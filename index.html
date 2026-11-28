@@ -64,16 +64,6 @@
         </div>
     </section>
 
-    <section id="sobre" class="sobre">
-        <div class="container sobre-content">
-            <h2>Sobre nós</h2>
-            <p>
-                O Espaço Kadoshi nasceu para cuidar do seu bem-estar, autoestima e beleza, com técnicas modernas e
-                ambiente acolhedor. Agende seu momento especial e sinta-se renovada.
-            </p>
-        </div>
-    </section>
-
     <section id="depoimentos" class="depoimentos">
         <div class="container">
             <h2>O que dizem sobre nós</h2>
@@ -123,6 +113,16 @@
         </div>
     </section>
 
+    <section id="sobre" class="sobre">
+        <div class="container sobre-content">
+            <h2>Sobre nós</h2>
+            <p>
+                O Espaço Kadoshi nasceu para cuidar do seu bem-estar, autoestima e beleza, com técnicas modernas e
+                ambiente acolhedor. Agende seu momento especial e sinta-se renovada.
+            </p>
+        </div>
+    </section>
+
     <section id="contato" class="onde-background">
         <div class="container onde-texto">
             <h2>📍 Onde estamos?</h2>
@@ -132,10 +132,6 @@
                 <a href="https://www.google.com/maps/dir//Espa%C3%A7o+de+Beleza+Kadoshi,+Av.+Santa+Luzia,+405+-+Santa+Luzia,+Juiz+de+Fora+-+MG,+36030-450/@-21.7887113,-43.3447295,17z" target="_blank" class="maps-link">
                     <span class="maps-icon">📍</span>
                     Ver no Google Maps
-                </a>
-                <a href="https://wa.me/5532991397354" target="_blank" class="whatsapp-link">
-                    <span class="whatsapp-icon">💬</span>
-                    Fale conosco no WhatsApp
                 </a>
             </div>
         </div>
@@ -153,6 +149,13 @@
     </div>
 </footer>
 
+<a href="https://wa.me/5532991397354?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os."
+   target="_blank" class="whatsapp-flutuante" aria-label="Fale conosco no WhatsApp">
+    <img src="https://img.icons8.com/ios-filled/50/FFFFFF/whatsapp.png" alt="WhatsApp"/>
+    <span>Fale conosco</span>
+</a>
+
+<script src="assets/js/canvas-confetti.min.js"></script>
 <script src="assets/js/script.js"></script>
 
 <div id="tela-cadastro" class="tela-cadastro oculto">
@@ -169,7 +172,11 @@
         <form id="formularioCadastro" class="formulario-cadastro">
             <h2>Cadastro para Atendimento</h2>
             <input type="text" id="nome" placeholder="Seu nome" required>
-            <input type="text" id="servico" placeholder="Serviço desejado" required>
+            <select id="servico" required>
+                <option value="" disabled selected>Selecione o serviço desejado</option>
+                <option value="Manicure">Manicure & Pedicure</option>
+                <option value="Estética">Estética</option>
+            </select>
             <input type="tel" id="whatsapp"
                    placeholder="Digite DDD + número"
                    pattern="\d{10,11}"
@@ -177,6 +184,36 @@
             <button type="submit">Enviar via WhatsApp</button>
             <button type="button" id="fecharCadastro">Cancelar</button>
         </form>
+    </div>
+</div>
+
+<div id="popupContato" class="popup-overlay oculto">
+    <div class="popup-contato">
+        <button type="button" id="fecharPopupContato" class="popup-fechar" aria-label="Fechar">&times;</button>
+
+        <div id="popupContatoFormularioWrap">
+            <h2>Fique por dentro das novidades!</h2>
+            <p>Deixe seu telefone e email para receber promoções e novidades do Espaço Kadoshi.</p>
+            <form id="formularioPopupContato" class="formulario-popup-contato">
+                <input type="text" id="popupNome" placeholder="Seu nome" required>
+                <select id="popupServico" required>
+                    <option value="" disabled selected>Serviço de interesse</option>
+                    <option value="Manicure">Manicure & Pedicure</option>
+                    <option value="Estética">Estética</option>
+                </select>
+                <input type="tel" id="popupTelefone" placeholder="Telefone (DDD + número)"
+                       pattern="\d{10,11}" required title="Digite seu DDD + número, somente números">
+                <input type="email" id="popupEmail" placeholder="Seu email" required>
+                <button type="submit">Quero receber novidades</button>
+            </form>
+            <p class="popup-aviso">Seus dados são usados apenas para contato do Espaço Kadoshi.</p>
+        </div>
+
+        <div id="popupContatoSucesso" class="popup-sucesso oculto">
+            <img src="assets/img/obrigado.webp" alt="" class="popup-sucesso-img"
+                 onerror="this.style.display='none'">
+            <p>Obrigado! Em breve você vai receber nossas novidades.</p>
+        </div>
     </div>
 </div>
 

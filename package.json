@@ -1,0 +1,10 @@
+{
+  "name": "espaco-kadoshi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional do Espaço de Beleza Kadoshi",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  }
+}

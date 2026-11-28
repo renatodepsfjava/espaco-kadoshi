@@ -29,3 +29,7 @@ replay_pid*
 .kiro/
 .agents/
 *.kiro
+
+# Variáveis de ambiente locais (credenciais do Google etc.)
+.env.local
+node_modules/
