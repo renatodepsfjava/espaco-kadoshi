@@ -755,31 +755,6 @@ body {
     animation: pulse 2s ease-in-out infinite;
 }
 
-.whatsapp-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-    color: white !important;
-    padding: 15px 30px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1.1rem;
-    text-decoration: none !important;
-    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.whatsapp-link:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
-}
-
-.whatsapp-icon {
-    font-size: 1.5rem;
-    animation: pulse 2s ease-in-out infinite;
-}
-
 @keyframes pulse {
     0%, 100% {
         transform: scale(1);
@@ -926,11 +901,16 @@ section, .footer, .header {
     margin-top: 20px;
 }
 
-.formulario-cadastro input, .formulario-cadastro button {
+.formulario-cadastro input, .formulario-cadastro select, .formulario-cadastro button {
     padding: 12px;
     font-size: 1rem;
     border-radius: 12px;
     border: 1px solid var(--rosa-borda);
+}
+
+.formulario-cadastro select {
+    background: #fff;
+    color: var(--texto-suave);
 }
 
 .formulario-cadastro button {
@@ -943,4 +923,161 @@ section, .footer, .header {
 
 .formulario-cadastro button:hover {
     background: var(--btn-hover);
+}
+
+/* BOTÃO FLUTUANTE WHATSAPP */
+.whatsapp-flutuante {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 14px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-flutuante:hover {
+    transform: scale(1.05);
+}
+
+.whatsapp-flutuante img {
+    width: 26px;
+    height: 26px;
+}
+
+@media (max-width: 600px) {
+    .whatsapp-flutuante {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
+    }
+
+    .whatsapp-flutuante span {
+        display: none;
+    }
+}
+
+/* POPUP DE CAPTURA DE CONTATO */
+.popup-overlay.oculto {
+    display: none;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(84, 50, 66, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+    padding: 20px;
+}
+
+.popup-contato {
+    position: relative;
+    background: var(--lavanda-suave);
+    padding: 36px 30px 28px;
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+}
+
+.popup-contato h2 {
+    margin-top: 0;
+    color: var(--texto);
+}
+
+.popup-contato p {
+    font-size: 0.95rem;
+}
+
+.popup-fechar {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.formulario-popup-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.formulario-popup-contato input, .formulario-popup-contato select, .formulario-popup-contato button {
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--rosa-borda);
+}
+
+.formulario-popup-contato select {
+    background: #fff;
+    color: var(--texto-suave);
+}
+
+.formulario-popup-contato button {
+    background: var(--btn);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.formulario-popup-contato button:hover {
+    background: var(--btn-hover);
+}
+
+.popup-aviso {
+    margin-top: 16px;
+    margin-bottom: 0;
+    font-size: 0.78rem;
+    opacity: 0.75;
+}
+
+.popup-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0 4px;
+}
+
+.popup-sucesso.oculto {
+    display: none;
+}
+
+.popup-sucesso-img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rosa-bg), var(--lavanda));
+    box-shadow: 0 4px 15px rgba(238, 182, 207, 0.3);
+}
+
+.popup-sucesso p {
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin: 0;
 }
